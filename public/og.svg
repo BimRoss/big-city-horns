@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#D4A857" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#7A1F2B" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0B0B12" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0B12"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <text x="600" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="92" fill="#F6F1E7" font-weight="700">Big City <tspan fill="#D4A857">Horns</tspan></text>
+  <text x="600" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="32" fill="#F6F1E7" opacity="0.85">We Bring the Party.</text>
+  <text x="600" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" fill="#D4A857" letter-spacing="6">9-PIECE  ·  WEDDING &amp; EVENT BAND  ·  BUFFALO, NY</text>
+  <text x="600" y="500" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#F6F1E7" opacity="0.6">Top 5% Nationally  ·  WeddingWire  ·  The Knot Couples' Choice</text>
+</svg>
