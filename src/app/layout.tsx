@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { site } from "@/lib/site";
 
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-29N1GMQ3NE";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.baseUrl),
   title: {
@@ -85,6 +88,41 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {GA_MEASUREMENT_ID ? (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');
+
+// Synthetic health event: one non-interaction ping per browser session.
+try {
+  var gaHealthKey = 'ga_health_ping_sent';
+  if (!sessionStorage.getItem(gaHealthKey)) {
+    var gaDebug = window.location.search.indexOf('ga_debug=1') !== -1;
+    gtag('event', 'ga_health_ping', {
+      event_category: 'observability',
+      event_label: 'frontend_boot',
+      non_interaction: true,
+      debug_mode: gaDebug
+    });
+    sessionStorage.setItem(gaHealthKey, '1');
+  }
+} catch (err) {
+  // Ignore storage restrictions in private/locked-down browser contexts.
+}
+`,
+              }}
+            />
+          </>
+        ) : null}
       </head>
       <body>{children}</body>
     </html>
